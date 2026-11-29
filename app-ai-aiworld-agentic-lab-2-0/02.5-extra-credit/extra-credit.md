@@ -4,7 +4,7 @@
 
 In this extra-credit lab, we will add additional functionality to our workflow using the Ask Oracle feature to extend a workflow without coding or manual configuration.</br>
 
-Estimated Time: 20 minutes
+Estimated Time: 20 minutes.
 
 ### Objectives
 
