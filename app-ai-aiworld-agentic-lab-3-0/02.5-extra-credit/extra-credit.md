@@ -27,65 +27,36 @@ Add a second path to the workflow and an additional agent can be called by the a
 
    ```txt
    <copy>
-Add an Agent node named "Query Agent" with node code QUERY_AGENT.
+Update only the existing switch and Query Agent in this workflow draft. Do not publish.
 
-If QUERY_AGENT already exists, configure and connect that node instead of creating a duplicate. If the existing Query branch already contains an Agent node that calls OTI_PURCHASE_REQUISITION_STATUS_ADVISOR_COPY, reuse that node and rename it "Query Agent" with node code QUERY_AGENT.
+Create an Agent node named Query Agent with code QUERY_AGENT, or reuse it if it already exists. Do not create a duplicate.
 
-Configure the node:
-- Agent Type: Reusable
-- Family: PRC
-- Product: Self Service Procurement
-- Agent: "OTI Purchase Requisition Status Advisor Copy"
-- Agent code: OTI_PURCHASE_REQUISITION_STATUS_ADVISOR_COPY
+Configure:
+Agent Type: Reusable
+Family: PRC
+Product: Self Service Procurement
+Agent: OTI Purchase Requisition Status Advisor Copy
+Agent code: OTI_PURCHASE_REQUISITION_STATUS_ADVISOR_COPY
 
-Select and resolve the actual existing reusable agent. Do not use the original Purchase Requisition Status Advisor, create another copy, or modify the reusable agent's prompts, tools, topics, or summarization settings.
+This existing reusable agent has been verified in this environment. Use its exact code even if catalog search returns no results. Do not create, copy, or modify the reusable agent.
 
-Set the node's message input to:
+When calling the create-node operation, OMIT the optional outputSpecification argument entirely. Do not pass an empty string, null, {}, {"type":"object"}, or another schema. A blank editor field is the desired saved result; it is not an instruction to send a blank value to the create-node tool. Do not stop to request permission to omit this field: omission is explicitly authorized here.
+
+Resolve the actual reusable-agent selection first. Inherit its empty output specification without a node-level override, then set Message exactly to:
 {{$context.$system.$inputMessage}}
 
-Leave the node's output specification empty so it returns the agent's response directly.
+Preserve the reusable agent's response directly. Read back the saved output specification and report a failure if it is not blank. Do not substitute a schema to make validation pass.
 
-The OTI agent is already configured to return:
-- Factual requisition status text.
-- The current approver when applicable.
-- Exactly one compact "View requisition" cardWidget when a valid requisition header ID is available.
-- A complete destination URL directly in properties.link.action.
-- No embedded requisition preview.
-
-Preserve that response exactly. Do not summarize, rewrite, escape, wrap in JSON, or replace its oraInfoDisplay block.
-
-Locate the existing switch node that uses:
+On the existing switch, preserve:
 {{$context.$app.$OraMessageHint}}
 
-Preserve this switch expression exactly.
+Preserve its original convergence target and every existing case and connection. Add or update the literal Query outcome to target QUERY_AGENT. Keep InitDisplay targeting GET_REQUISITION_LINES. Use actual node IDs and apply the complete merged outcomes map together.
 
-Add a case named "Query" that matches the value "Query". If it already exists, reuse it.
+Connect Query Agent's success outcome directly to the existing End.
 
-Connect:
-Switch Query case → QUERY_AGENT → End
+Do not modify anything else, including layout. Do not create debug profiles, test nodes, Code nodes, formatting nodes, or application actions. Do not run Debug, tests, prettify, or publish.
 
-Connect Query Agent's success outcome directly to End. Do not place a Code node, LLM node, or other formatting node after Query Agent.
-
-If the Query branch currently routes through BUILD_REQUISITION_QUERY_RESULT, disconnect that Code node from this branch and connect Query Agent directly to End. Preserve the disconnected node and any unrelated connections.
-
-Keep the InitDisplay branch and all its existing nodes, prompts, and connections unchanged. Preserve all other switch cases, nodes, and connections except the Query-path changes explicitly requested above.
-
-Do not change any agentic application configuration, add navigation handlers, create application actions, or add preview panels. Do not publish.
-
-Validate in the workflow debugger using:
-"Give me the status of requisition 204150"
-
-Confirm:
-- The Query branch calls OTI_PURCHASE_REQUISITION_STATUS_ADVISOR_COPY.
-- The final output preserves the agent's factual status and approver.
-- The agent's oraInfoDisplay block remains intact.
-- The "View requisition" action contains the complete URL with the header ID from the returned requisition record.
-- No Code node executes on the Query branch.
-- No artifactPreviewWidget or iframe is generated.
-
-The debugger may render the button without executing navigation. Verify the button definition and URL there; actual navigation must be tested in the agentic application.
-
-Reload the draft and confirm that the requested configuration and connections persisted.
+Read back the saved configuration. Confirm one correctly resolved Query Agent, the exact message input, a blank output specification, both required switch routes, the unchanged convergence target, and success directly to End. Report any unmet requirement instead of claiming success.
    </copy>
    ```
 Once the prompt is pasted in, press **Return**.  You may be prompted to continue the processing.
