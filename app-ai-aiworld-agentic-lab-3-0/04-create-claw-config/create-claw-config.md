@@ -31,7 +31,7 @@ Search for the application and select the pencil on the right **draft mode**.</b
 
 2. Open the details window (gear icon)
 
-Select the pencil icon on the row marked Draft to open the application builder. Check the application name before continuing. The run icon on the Published row opens the user application.
+Select the **pencil icon** on the row marked Draft to open the application builder. Check the application name before continuing. The run icon on the Published row opens the user application.
 
 3. Enable autonomous outcomes
 
@@ -39,7 +39,7 @@ Select the gear beside the application title to open App Settings.
 
 ![The gear opens App Settings.](images/open_app_config.png)
 
-Turn on Enable autonomous outcomes. If it is already on, leave it on.
+Turn on **Enable autonomous outcomes**. If it is already on, leave it on.
 
 ![The highlighted switch is shown on.](images/image3.png)
 
@@ -49,7 +49,7 @@ Select the Autonomous Outcomes card to open Autonomy Settings.
 
 ## Task 2 Configure Claw
 
-Work from left to right you will configure:</br?
+Work from left to right you will configure:</br>
 **Goals**, **Skills**, then **Additional Agents** and **Examples**</br>.
 Leave Data Extracts and Configuration as provided.
 
@@ -130,7 +130,7 @@ Additional Agents lets you connect supporting workflow agents for CLAW to use. E
 
 Select **Additional Agents**, then **Add Agent**.</br>
 Search for and select the following published workflow. If it is already attached, select its row to review it.<br>
-Copy the agent name here or you can type **OTI AI** to search for it. 
+Copy the agent name here or you can type *OTI AI* to search for it.
 ```text
 <copy>
 OTI AI World Claw Reasoning Evidence Retrieval
@@ -138,7 +138,7 @@ OTI AI World Claw Reasoning Evidence Retrieval
 ```
 ![Select the Additional Agent](images/select_additional_agent.png)
 
-Close this window.  No changes need to be made. 
+Close this window.  No changes need to be made.
 
 ![Do not select the development agent](images/no_dev_agent.png)
 When the configuration is complete you should see the agent listed. </br>
@@ -147,7 +147,7 @@ When the configuration is complete you should see the agent listed. </br>
 
 **4. Create a Example**
 
-Examples give users prepared requests they can select when starting an outcome. Each includes the request,</br> 
+Examples give users prepared requests they can select when starting an outcome. Each includes the request,</br>
 a category, and a starting mode, such as Research. A clear example helps users understand what to ask and what result to expect.
 
 Click on the **Examples tab**
@@ -167,7 +167,7 @@ OTI AI World Claw Reasoning Find urgent deliveries
 Select **Research** for Catagory.</br>
 Select **Research** for Mode.</br>
 
-![Make sure to fill in the description](images/caution.png =10%x*)
+![Make sure to fill in the description](images/caution.png =10%x*)</br>
 *Important* **: Fill in Description. This becomes the request Claw receives when a user selects the example.**</br>
 Description tells Claw what to investigate and what to include in the answer.
 
@@ -190,7 +190,7 @@ When your configuration is complete, click the **Publish** button.
 
 ![Select Publish after checking the intended application copy.](images/10-publish-marked.png)
 Confirm Publish</br>
-Click on the **Publish** button to complete the configuration. 
+Click on the **Publish** button to complete the configuration.
 ![Confirm Publish](images/confirm_publish.png)
 
 You will be taken to the main application page.
