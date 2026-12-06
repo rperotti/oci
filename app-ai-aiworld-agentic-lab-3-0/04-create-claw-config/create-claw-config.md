@@ -2,9 +2,15 @@
 
 ## Introduction
 
-This lab introduces Oracle Fusion Claw through a procurement delivery-risk use case. A buyer needs to know which requisition lines may arrive late and where to act first. The application retains the existing supplier inquiry experience and adds read-only Research that explains delivery dates, supplier restrictions and possible recovery actions.
+This lab introduces Oracle Fusion Claw through a procurement delivery-risk use case.</br>
+We’ll ask Claw to identify the three purchase requests most at risk of arriving late. Claw pulls the latest records</br>
+from Oracle Fusion and connects each requisitions to its purchase order, promised delivery date, and any receipts.</br>
+It then explains what the records show, where information is missing, and what a buyer could check next.</br>
+The goal is to show how Claw can save buyers time gathering evidence and help them decide which delays need attention first.
 
-You will enable autonomous outcomes, configure the goal and skill, attach the evidence retrieval workflow and create one suggested Research request. Then you will review the plan, run it, read the three buyer priorities and use the Outcome Receipt to trace the answer to its evidence.</br>
+You will enable autonomous outcomes, configure the goal and skill, attach the evidence retrieval workflow and</br>
+create one suggested Research request. Then you will review the plan, run it, read the three buyer priorities</br>
+and use the Outcome Receipt to trace the answer to its evidence.</br>
 
 Estimated Time: 15 minutes
 
