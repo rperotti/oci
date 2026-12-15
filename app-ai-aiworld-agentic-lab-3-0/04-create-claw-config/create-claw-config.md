@@ -97,7 +97,7 @@ Select **Skills**, then the **+ Skill** button.
 
 ```text
 <copy>
-OTI AI World Claw Reasoning Delivery Analysis
+OTI AI World Claw Reasoning Evidence Retrieval V4
 </copy>
 ```
 
