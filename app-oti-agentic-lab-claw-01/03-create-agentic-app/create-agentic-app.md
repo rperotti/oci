@@ -41,7 +41,7 @@ If your workflow doesn’t show up you may need to check to make sure you publis
 Click on the default panel name.  Then click on the Pencil icon to the right.</br>
 You can use the name provided here or give it a name of your own.</br>
 Name: **Pre-built workflow that will return all open requisitions with their status**</br>
-You can copy the workflow DESCRIPTION by copying it here.
+You can copy the workflow *descrption* by copying it below.
    ```txt
    <copy>
    Pre-built workflow that will return all open requisitions with their status
@@ -58,7 +58,7 @@ To run the application, click on the **Play** button on the menu at the bottom o
 2. Observe the Output</br>
 When this section of the workflow is executed, your workflow is executed.  The following actions happen.</br></br>
 1- The workflow is loaded and the **InitDisplay** is passed into the workflow.</br>
-2- The agent step calls the **AI World Retrieve All Requisition** agent.</br>
+2- The agent step calls the **OTI Claw Retrieve All Requisitions** agent.</br>
 3- The agent queries the Purchase Requisition business object and returns the requested requisition information.</br>
 4- For each requisition line, The agent calls the external REST end point **Supplier Inquiry** that will return the inventory count for the line item.<br>
 5- Once complete, the agent node is complete. The LLM node is executed next. The LLM will format the data.</br>
@@ -77,11 +77,10 @@ Cut and paste the string below Into the window and press the up arrow key and ob
    </copy>
    ```
 Once the query is complete, you get a status of the requisition and a button to click on to check the requisition details.
-![Observe the Output](images/ask_oracle_results.png " ")
-By clicking on the *View Results* button, a new window will open with the requisition details. 
-
-
-8- When done, press the **back** button on your browser to return to the main page.</br>
+![Requisition Output Generated](images/ask_oracle_results.png " ")
+By clicking on the *View Results* button, a new window will open with the requisition details.</br>
+![Requisition OPen](images/requisition_open.png " ")
+2- When done, press the **back** button on your browser to return to the main page.</br>
 
    **You have successfully completed the Lab**
 
