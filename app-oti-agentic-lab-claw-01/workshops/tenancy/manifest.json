@@ -13,16 +13,20 @@
             "filename": "../../01-create-workflow/create-workflow.md"
         },
         {
-            "title": "Lab 2: Populate the Agentic Workflow",
-            "filename": "../../02-populate-workflow/populate-workflow.md"
+            "title": "Lab 2: Extend the workflow via the Ask Oracle feature",
+            "filename": "../../02.5-extra-credit/extra-credit.md"
         },
         {
-            "title": "Lab 3: Create a new agentic application",
+            "title": "Lab 3: Create a new agentic application ",
             "filename": "../../03-create-agentic-app/create-agentic-app.md"
         },
             {
-            "title": "Lab 4: Extra-Credit, extend the workflow via the Ask Oracle feature",
-            "filename": "../../02.5-extra-credit/extra-credit.md"
+            "title": "Lab 4: Configure the Claw Application",
+            "filename": "../../04-create-claw-config/create-claw-config.md"
+        },
+        {
+            "title": "Lab 5: Run the Claw Outcome",
+            "filename": "../../05-run-claw-config/run-claw-config.md"
         },
         {
             "title": "Need Help?",

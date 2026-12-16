@@ -1,11 +1,11 @@
-# Create an Agentic Workflow
+# Copy the OTI Agentic Workflow Template
 
 ## Introduction
 
 In this lab will create an agentic workflow capable of being used in an agentic application which we will create in the next lab.</br>
-This will include the workflow configuration, creating the necessary nodes and configuring them.
+This will include copying an existing workflow, extending it with the Ask Oracle Agentic brain and testing the workflow in the debugger.  
 
-Estimated Time: 30 minutes
+Estimated Time: 10 minutes
 
 ### Objectives
 
@@ -25,9 +25,17 @@ Login to the lab environment using the credentials provided.  Navigate to the AI
 On the landing page you can access all of the features and options in AI Agent Studio.</br></br>
 ![AI Agent Landing Pages](images/landing_page.png =50%x*)
 
-## Task 2: Create and Configure the Workflow
-1. We are going to create a new workflow, click on **Workflows** menu option.  Then click on **Add**.</br>
-![Add a new workflow](images/add_workflow.png " ")
+![Select Workflows](images/select_workflows.png =60%x*)
+
+## Task 2: Copy the master workflow
+1. We are going to copy new workflow, click on **Workflows** menu option.  Then click on **Add**.</br>
+![Copy the master workflow](images/copy_master.png " ")
+
+```text
+<copy>
+OTI Agentic Webinar & Claw Template Master
+</copy>
+```
 
 2. Make sure to use ***YOUR INITIALS*** when naming the template.<br/>
 For the Agent Team Name include: ***[Initials]*** **AI World Supplier Inquiry Workflow** after your initials.</br>

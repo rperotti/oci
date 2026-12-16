@@ -1,8 +1,8 @@
-# Extra-credit - Use the Ask Oracle feature to create new nodes in the workflow via prompting
+# Extend the workflow using the Ask Oracle feature to create new nodes in the workflow via prompting
 
 ## Introduction
 
-In this extra-credit lab, we will add additional functionality to our workflow using the Ask Oracle feature to extend a workflow without coding or manual configuration.</br>
+In this lab, we will add additional functionality to our workflow using the Ask Oracle feature to extend a workflow without coding or manual configuration.</br>
 
 Estimated Time: 20 minutes
 
@@ -10,7 +10,6 @@ Estimated Time: 20 minutes
 
 Understand how to leverage the 'Ask Oracle' agentic feature to extend and develop AI Agent artifacts.</br>
 Add a second path to the workflow and an additional agent can be called by the agentic application.</br>
-**This lab assumes you have completed labs 1 & 2.**
 
 ### Usage Notes
 
@@ -19,7 +18,6 @@ Add a second path to the workflow and an additional agent can be called by the a
    From the main page, select workflows, search for your initials and select the ***Draft*** version of your workflow.
       ![Reopen your draft workflow](images/reopen_workflow.png " ")
 ## Task 2: Use the Ask Oracle Feature to Add a New Agent Node to the Workflow
-***Prerequisite Have the workflow you created in the first three labs open***</br>
    We are going to bring up the the Ask Oracle window so we can post the pre-built prompt included in this lab.</br>
    Click on the **Ask Oracle** icon on the menu at the bottom of the page.
       ![Launching the Ask Oracle Dialog Box](images/calling_the_agentic_brain.png " ")
@@ -27,65 +25,37 @@ Add a second path to the workflow and an additional agent can be called by the a
 
    ```txt
    <copy>
-Add an Agent node named "Query Agent" with node code QUERY_AGENT.
+Modify only the currently open workflow draft. Do not publish.
 
-If QUERY_AGENT already exists, configure and connect that node instead of creating a duplicate. If the existing Query branch already contains an Agent node that calls OTI_PURCHASE_REQUISITION_STATUS_ADVISOR_COPY, reuse that node and rename it "Query Agent" with node code QUERY_AGENT.
+The existing reusable agent to use is:
+Name: OTI Claw Retrieve All Requisitions
+agentCode: OTI_CLAW_RETRIEVE_ALL_REQUISITIONS
+Family code: PRC
+Product code: SSP (display label: Self Service Procurement)
 
-Configure the node:
-- Agent Type: Reusable
-- Family: PRC
-- Product: Self Service Procurement
-- Agent: "OTI Purchase Requisition Status Advisor Copy"
-- Agent code: OTI_PURCHASE_REQUISITION_STATUS_ADVISOR_COPY
+This agent is a configured requisition inquiry agent. Its name does not mean you should retrieve every requisition for a status question. Preserve the agent's existing behavior.
 
-Select and resolve the actual existing reusable agent. Do not use the original Purchase Requisition Status Advisor, create another copy, or modify the reusable agent's prompts, tools, topics, or summarization settings.
+AGENT IDENTITY
+Use the existing agent above. Search for its exact name if agent discovery is needed. The supplied agentCode is the resource identity, not its display name. If search-agents returns no matches, do not infer that the resource is absent and do not create another agent. Use the supplied existing agentCode directly in the supported reusable Agent node configuration. If a configuration operation actually rejects that code, stop and report the operation and error. Never substitute a different agent or leave an unresolved placeholder.
 
-Set the node's message input to:
+WORKFLOW CHANGES
+1. Inspect the workflow graph. Reuse QUERY_AGENT if it exists. Otherwise add one Agent node named Query Agent, code QUERY_AGENT. If the Query case already has a dedicated Agent node, reuse that node instead of creating a duplicate. Do not repurpose the InitDisplay agent.
+2. Configure backend node type AGENT, metadata.type REUSABLE, and metadata.agentCode OTI_CLAW_RETRIEVE_ALL_REQUISITIONS. Family/product are lookup context, not extra node metadata fields.
+3. Set the node's normal string message input to exactly:
 {{$context.$system.$inputMessage}}
-
-Leave the node's output specification empty so it returns the agent's response directly.
-
-The OTI agent is already configured to return:
-- Factual requisition status text.
-- The current approver when applicable.
-- Exactly one compact "View requisition" cardWidget when a valid requisition header ID is available.
-- A complete destination URL directly in properties.link.action.
-- No embedded requisition preview.
-
-Preserve that response exactly. Do not summarize, rewrite, escape, wrap in JSON, or replace its oraInfoDisplay block.
-
-Locate the existing switch node that uses:
+Do not create a private prompt input. Preserve the selected reusable agent's declared input and output contracts. This agent has no extra input variables and an empty output schema; add no output schema or JSON wrapper.
+4. In this Query node's App Experience, select Card (ORA_LAYOUT_CARD). Do not select Artifact Preview. Do not modify the reusable agent's own prompts, tools, topics, output schema, or summarization settings.
+5. Locate the existing switch whose caseExpression is:
 {{$context.$app.$OraMessageHint}}
+Preserve that expression and the existing convergence target exactly. Add or reuse its exact case value Query. Connect:
+Switch Query case -> QUERY_AGENT -> existing End
+Set QUERY_AGENT's normal success outcome directly to End. Do not invent a normal failure outcome. Do not add any Code, LLM, RETURN, or other formatting node after Query Agent.
+6. If BUILD_REQUISITION_QUERY_RESULT exists on the Query path, disconnect it only from that path. Preserve the node and unrelated connections. Keep the entire InitDisplay path, its nodes, prompts, and connections unchanged. Preserve every other unrelated workflow setting and branch.
 
-Preserve this switch expression exactly.
+RESPONSE CONTRACT
+Return the selected agent's factual answer directly. Preserve its oraInfoDisplay block unchanged. Do not summarize, rewrite, JSON-wrap, escape, or replace it. The existing agent supplies status, current approver when available from authorized data, and exactly one compact View requisition card when a valid RequisitionHeaderId is returned. Keep its complete URL in properties.link.action; add no navigation handlers or application actions. If no accessible record or valid header ID is returned, preserve the agent's factual explanation and do not invent a card or identifier. No embedded requisition preview, artifactPreviewWidget, or iframe.
 
-Add a case named "Query" that matches the value "Query". If it already exists, reuse it.
-
-Connect:
-Switch Query case → QUERY_AGENT → End
-
-Connect Query Agent's success outcome directly to End. Do not place a Code node, LLM node, or other formatting node after Query Agent.
-
-If the Query branch currently routes through BUILD_REQUISITION_QUERY_RESULT, disconnect that Code node from this branch and connect Query Agent directly to End. Preserve the disconnected node and any unrelated connections.
-
-Keep the InitDisplay branch and all its existing nodes, prompts, and connections unchanged. Preserve all other switch cases, nodes, and connections except the Query-path changes explicitly requested above.
-
-Do not change any agentic application configuration, add navigation handlers, create application actions, or add preview panels. Do not publish.
-
-Validate in the workflow debugger using:
-"Give me the status of requisition 204150"
-
-Confirm:
-- The Query branch calls OTI_PURCHASE_REQUISITION_STATUS_ADVISOR_COPY.
-- The final output preserves the agent's factual status and approver.
-- The agent's oraInfoDisplay block remains intact.
-- The "View requisition" action contains the complete URL with the header ID from the returned requisition record.
-- No Code node executes on the Query branch.
-- No artifactPreviewWidget or iframe is generated.
-
-The debugger may render the button without executing navigation. Verify the button definition and URL there; actual navigation must be tested in the agentic application.
-
-Reload the draft and confirm that the requested configuration and connections persisted.
+Do not modify agentic application configuration or publish anything.
    </copy>
    ```
 Once the prompt is pasted in, press **Return**.  You may be prompted to continue the processing.
@@ -102,39 +72,32 @@ If prompted to continue, reply with  **Yes**.  You will be asked more than once 
    When complete your workflow should look like the image included here  The **Query Agent** node should of been created.
    ![Updated Workflow with New Path and Agent](images/agentic_brain_done.png " ")
 
-3. Publish the Workflow</br>
+3. Run the two paths in the debugger
+In this section we will run the workflow in the debugger and test the two workflow paths.</br>
+
+   ![Run the debugger](images/run_debug.png " ")
+Click on the Debug on the bottom menu to start the debugger.</br>
+   ![Select initDisplay](images/run_init_display.png " ")
+   Once in Debug mode, *click on the debug profiles button*.</br>
+   Select the *InitDisplay* profile by clicking on it.  Once it is selected,</br>
+   You will see the *Run* button enabled.</br>
+   Click on the *Run* button to start the debug session</br>
+
+   ![Debug output for initDisplay](images/init_display_output_debug.png " ")
+   The debug output will be displayed.  You can see the text result that the LLM is returning</br>
+   To the agentic application.  The agentic application will use this returned text to render</br>
+   the output in the display. 
+
+4. Publish the Workflow</br>
 On the menu at the bottom of the screen, click the **Publish** button.</br>
 By publishing the workflow it will make it available to agentic applications.
 ![LLM Configuration Part #3](images/publish_the_workflow.png " ")
 When prompted to confirm publish, click on the button to publish the workflow.
 ![LLM Configuration Part #3](images/confirm_publish.png =60%x*)
-4. Re-run the Agentic Application</br>
-From AI Agent home page on the left hand pane, select **Applications**. </br>
-In the search box on the top of the page, type in the initials you used to create your lab.</br>
-![Open Application](images/open_agent_application.png " ")
-Once the application is open, press the **Run** button at the bottom of the screen.
-![Run the Application](images/run_the_application.png " ")
-Once the application has ran, you can now provide a query string.</br>
-Use the sample question below and paste it into the query box and press **Return**,
 
-   ```txt
-   <copy>
-   Give me the status of requisition 204363
-   </copy>
-   ```
-
-![Run the Application](images/question_to_ask.png " ")
-The question from the query box will be passed to your workflow via the **Query** path you added in this lab.</br>
-The query string will be passed into the **Purchase Requisition Status Advisor** agent, which will query the</br>
-Purchase Requisition Business object, obtain the data, format it and return it in the response box.</br>
-You can click on the ***View Requisition*** button and a new browser session will be launched with the requisition page.</br>
-![LLM Configuration Part #3](images/extra_credit_optuput2.png " ")
-
-This completes the the extra-credit lab.
 ## Summary
-
-Congratulations on completing the extra-credit portion of this lab.</br></br>
-
+Congratulations on completing this lab!  Now you have an agentic workflow that is ready to be ran</br>
+an agentic application.</br></br>
 You should now have a introductory understanding of the power of the **Ask Oracle** feature.</br>
 Also, a basic understanding of how agentic applications interact with agentic workflows, specifically the **InitDisplay** and **Query** paths.
 
