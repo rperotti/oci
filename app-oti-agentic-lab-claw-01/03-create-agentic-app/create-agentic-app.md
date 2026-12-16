@@ -16,15 +16,15 @@ Understand the how to create a basic agent application.
 ## Task 1: Create the Agentic Application
 1. From AI Agent home page on the left hand pane, select **Applications**.  When the application window, opens, select **Add**.</br>
 ![Add a new Application](images/create_the_app.png " ")
-For the name of the applications use:  ***Your Initials*** and include **AI World Agentic Webinar Application**</br>
+For the name of the applications use:  ***Your Initials*** and include **OTI Agentic Webinar Application With Claw**</br>
 You can copy the workflow name by copying it here.
    ```txt
    <copy>
-   AI World Agentic Webinar Application
+   OTI Agentic Webinar Application With Claw
    </copy>
    ```
-Description: ***Copy the application name***
-Press **Create** when you have provided  the name and description.
+Description: *Copy the application name*</br>
+Press **Create** when you have provided  the *name* and *description*.
 ![Locate Your Workflow](images/use_initials_to_copy.png " ")
 2. Add a new section to the application and add your workflow</br>
 We will now add a new section to the agentic application and add our published workflow to it.</br>
@@ -66,6 +66,20 @@ When this section of the workflow is executed, your workflow is executed.  The f
    (this was displayed in the debug in the previous lab)</br>
 7- When the LLM step is done, the output text is passed back to the agentic app and displayed in the application.</br>
 ![Observe the Output](images/observe_output.png " ")
+
+## Task 3:  Test the query path of the aplication by using the Ask Oracle
+1. Test the query path of the workflow by asking the *Ask Oracle* pane a question.</br>
+Cut and paste the string below Into the window and press the up arrow key and observer the results.</br>
+![Observe the Output](images/run_query.png " ")
+   ```txt
+   <copy>
+   Give me the status of requisition 204363
+   </copy>
+   ```
+Once the query is complete, you get a status of the requisition and a button to click on to check the requisition details.
+![Observe the Output](images/ask_oracle_results.png " ")
+By clicking on the *View Results* button, a new window will open with the requisition details. 
+
 
 8- When done, press the **back** button on your browser to return to the main page.</br>
 
