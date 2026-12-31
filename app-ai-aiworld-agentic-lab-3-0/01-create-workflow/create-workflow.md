@@ -25,47 +25,39 @@ Login to the lab environment using the credentials provided.  Navigate to the AI
 On the landing page you can access all of the features and options in AI Agent Studio.</br></br>
 ![AI Agent Landing Pages](images/landing_page.png =50%x*)
 
-![Select Workflows](images/select_workflows.png =60%x*)
-
 ## Task 2: Copy the master workflow
-1. We are going to copy new workflow, click on **Workflows** menu option.  Then click on **Add**.</br>
-![Copy the master workflow](images/copy_master.png " ")
+1. We are going to make a copy of the master workflow. click on **Workflows** menu option.</br>
+Search for the master workflow name listed below.</br>
 
-```text
-<copy>
-OTI Agentic Webinar & Claw Template Master
-</copy>
-```
+![Copy the master workflow](images/select_master_workflow.png =60%x*)
 
-2. Make sure to use ***YOUR INITIALS*** when naming the template.<br/>
-For the Agent Team Name include: ***[Initials]*** **AI World Supplier Inquiry Workflow** after your initials.</br>
-You can copy the workflow name by copying it here.
    ```txt
    <copy>
-   AI World Supplier Inquiry Workflow
+   OTI Agentic Webinar & Claw Template Master
    </copy>
    ```
-Continue with the configuration using the values shown here.</br>
-Family: **PRC**</br>
-Product: **Self Service Procurement**</br>
-Description: ***Copy the title of the workflow***</br>
-Expose to Agentic Apps: **On**</br>
-![Workflow Details](images/workflow_details.png " ")
-Verify that you have selected ***Expose to Agentic Apps***</br>
-![Warning](images/caution.png =10%x*)</br>
-When you have profiled the necessary configuration, select ***Create***
+
+2. Make sure to use ***YOUR INITIALS*** when naming the template.<br/>
+For the Agent Name include: ***[Initials]*** **OTI Agentic Webinar & Claw Template Master** after your initials.</br>
+Select *Create* when done.
+
+![Copy the master workflow](images/copy_workflow.png " ")
+
+The copied workflow will open.</br>
+![Workflow Details](images/workflow_open.png =50%x*)</br>
+You should see the details of your copied workflow.
 
 3. Verify you created the workflow correctly</br>
 In this section, once you have created the workflow, you will exit out of the workflow area,</br>
 confirm you created the workflow with your initials and open the workflow again.</br></br>
-Upon selection of the **Expose to Agentic Apps selector On**</br>
-you will see the Workflow configuration page where you will build the Agentic Workflow.</br></br>
 Click on the **Home** icon at the bottom of the screen.
-![Check point #1](images/check_point_0.png " ")
+![Workflow Details](images/select_home.png " ")
+
+
 Click on the **Workflows** option in the menu
 ![Check point #2](images/check_point_2.png " ")
-Verify that your Workflow named ***[Initials]*** **AI World Supplier Inquiry Workflow** has been created and saved.</br>
-![Check point #3](images/check_point_3.png " ")
+Verify that your Workflow named ***[Initials]*** **OTI Agentic Webinar & Claw Template Master** has been created and saved.</br>
+![Check point #3](images/your_workflow.png =60%x*)
 If you do not see your workflow, verify the your initials, search again.  If it isn't found.  Start from ***Task 2 again***.</br>
 
 ![Checkpoint](images/check.png =10%x*)
